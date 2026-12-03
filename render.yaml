@@ -1,0 +1,20 @@
+# Render Blueprint — no Docker, Python runtime (render.com)
+# After deploy: set Frontend env TITANIC_API_URL = Backend URL
+services:
+  - type: web
+    name: titanic-chatbot-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+
+  - type: web
+    name: titanic-chatbot-frontend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run frontend/app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: TITANIC_API_URL
+        sync: false

@@ -1,0 +1,15 @@
+# Theme: ensure title and caption are visible in both modes
+[theme]
+base = "light"
+
+[theme.light]
+# Black/dark text in light theme
+textColor = "#1a1a2e"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f0f2f6"
+
+[theme.dark]
+# Light text in dark theme
+textColor = "#f0f0f5"
+backgroundColor = "#0e1117"
+secondaryBackgroundColor = "#262730"

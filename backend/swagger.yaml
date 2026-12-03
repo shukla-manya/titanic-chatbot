@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: Titanic Chatbot API
+  description: |
+    API for the Titanic dataset chatbot. Send natural language questions about
+    the Titanic passengers and receive text answers plus optional base64-encoded
+    visualizations (e.g. histograms, bar charts).
+  version: 1.0.0
+  contact: {}
+servers:
+  - url: http://localhost:8000
+    description: Local development
+paths:
+  /chat:
+    post:
+      summary: Ask a question about the Titanic dataset
+      operationId: chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+            example:
+              question: "What percentage of passengers were male on the Titanic?"
+      responses:
+        '200':
+          description: Successful response with text and optional chart image
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+        '400':
+          description: Bad request (e.g. empty question)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPError'
+  /health:
+    get:
+      summary: Health check
+      operationId: health
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      required:
+        - question
+      properties:
+        question:
+          type: string
+          description: Natural language question about the Titanic dataset
+          example: "What was the average ticket fare?"
+    ChatResponse:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
+          description: Answer or message to display
+        visualization_base64:
+          type: string
+          nullable: true
+          description: Base64-encoded PNG of a chart, if the answer includes a visualization
+    HTTPError:
+      type: object
+      properties:
+        detail:
+          oneOf:
+            - type: string
+            - type: array
+              items: {}

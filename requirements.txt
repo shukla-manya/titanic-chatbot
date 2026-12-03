@@ -1,0 +1,21 @@
+# Backend
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+
+# LangChain
+langchain>=0.1.0
+langchain-openai>=0.0.5
+langchain-core>=0.1.0
+
+# Data & Viz
+pandas==2.2.0
+seaborn==0.13.2
+matplotlib==3.8.2
+
+# Frontend
+streamlit==1.31.0
+requests==2.31.0
+
+# Utilities
+python-multipart==0.0.9
+python-dotenv>=1.0.0
